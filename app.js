@@ -6,6 +6,7 @@
   const LS_VORLAGEN = "kal-vorlagen-cache";
   const LS_EINTRAEGE = "kal-eintraege";
   const LS_AKTIV = "kal-vorlage";
+  const STANDARD_QUELLE = "https://luxart-jonas.github.io/kalender-app/vorlagen.json";
 
   const laden = (k, fallback) => {
     try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
@@ -68,12 +69,8 @@
   }
 
   async function vorlagenAktualisieren(stumm) {
-    const url = localStorage.getItem(LS_QUELLE);
+    const url = localStorage.getItem(LS_QUELLE) || STANDARD_QUELLE;
     const statusEl = document.getElementById("einstellungen-status");
-    if (!url) {
-      if (!stumm) öffneEinstellungen();
-      return;
-    }
     try {
       const antwort = await fetch(url, { cache: "no-store" });
       if (!antwort.ok) throw new Error("HTTP " + antwort.status);
@@ -190,18 +187,23 @@
   function syncKnopfAktualisieren() {
     const neu = eintraege.filter((e) => e.status === "neu");
     syncBtn.textContent = neu.length ? "Synchronisieren (" + neu.length + ")" : "Synchronisieren";
-    syncBtn.disabled = neu.length === 0;
+    syncBtn.disabled = false;
   }
 
   async function synchronisieren() {
+    await vorlagenAktualisieren(true);
     const neu = eintraege.filter((e) => e.status === "neu");
-    if (!neu.length) return;
+    if (!neu.length) {
+      syncStatus.textContent = "Vorlagen aktualisiert. Keine neuen Arbeitstage zum Übertragen.";
+      syncStatus.className = "status erfolg";
+      return;
+    }
     const payload = {
       geraet: "Kalender-App",
       erstellt_am: new Date().toISOString(),
       eintraege: neu.map((e) => ({ datum: e.datum, vorlage_id: Number(e.vorlage_id), halb: !!e.halb })),
     };
-    const dateiname = "kalender-sync-" + payload.erstellt_am.replace(/[:.]/g, "-") + ".json";
+    const dateiname = "kalender-app-sync-" + payload.erstellt_am.replace(/[:.]/g, "-") + ".json";
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const datei = new File([blob], dateiname, { type: "application/json" });
 
@@ -296,10 +298,9 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service Worker nicht registriert:", e));
   }
-  if (!localStorage.getItem(LS_QUELLE) && !vorlagen.length) öffneEinstellungen();
   vorlagenRendern();
   kalenderRendern();
   syncKnopfAktualisieren();
   geteilteDateiPruefen();
-  if (localStorage.getItem(LS_QUELLE)) vorlagenAktualisieren(true);
+  vorlagenAktualisieren(true);
 })();

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kalender">
-<link rel="stylesheet" href="style.css?v=1.2">
+<link rel="stylesheet" href="style.css?v=1.3">
 </head>
 <body>
 
@@ -25,11 +25,18 @@
   <div class="karte" id="einstellungen-karte" hidden>
     <div class="kal-titel">Verbindung zur Buchhaltungs-App</div>
     <p class="hinweis-klein">
-      Die Datei <code>vorlagen.json</code> aus Filen herunterladen, dann hier auswählen:
+      Vorlagen werden automatisch von der Buchhaltungs-App übernommen, sobald du „Synchronisieren“ tippst
+      oder die App öffnest.
     </p>
-    <input type="file" id="datei-eingabe" accept=".json,application/json" style="display:none;">
-    <button class="btn orange" id="btn-datei-waehlen" style="margin-top:8px;">Datei auswählen …</button>
     <p class="status" id="einstellungen-status"></p>
+    <details style="margin-top:10px;">
+      <summary class="leise-knopf" style="display:inline;">Falls es mal nicht klappt: Datei manuell auswählen</summary>
+      <p class="hinweis-klein" style="margin-top:8px;">
+        Die Datei <code>vorlagen.json</code> herunterladen (z. B. aus Filen), dann hier auswählen:
+      </p>
+      <input type="file" id="datei-eingabe" accept=".json,application/json" style="display:none;">
+      <button class="btn orange" id="btn-datei-waehlen" style="margin-top:8px;">Datei auswählen …</button>
+    </details>
     <details style="margin-top:10px;">
       <summary class="leise-knopf" style="display:inline;">Alternativ: über Android „Teilen“</summary>
       <p class="hinweis-klein" style="margin-top:8px;">
@@ -38,7 +45,7 @@
       </p>
     </details>
     <details style="margin-top:10px;">
-      <summary class="leise-knopf" style="display:inline;">Alternativ: Link einfügen</summary>
+      <summary class="leise-knopf" style="display:inline;">Alternativ: eigene Link-Adresse einfügen</summary>
       <div class="einstellungen-feld">
         <input type="url" id="quelle-url" placeholder="https://...">
       </div>
@@ -67,9 +74,9 @@
   <div class="leiste-unten">
     <button class="btn orange" id="btn-sync" disabled>Synchronisieren</button>
     <p class="status" id="sync-status"></p>
-    <p class="hinweis-klein" style="text-align:center; margin-top:6px;">Version 1.2</p>
+    <p class="hinweis-klein" style="text-align:center; margin-top:6px;">Version 1.3</p>
   </div>
 
-<script src="app.js?v=1.2"></script>
+<script src="app.js?v=1.3"></script>
 </body>
 </html>
