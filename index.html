@@ -25,10 +25,18 @@
   <div class="karte" id="einstellungen-karte" hidden>
     <div class="kal-titel">Verbindung zur Buchhaltungs-App</div>
     <p class="hinweis-klein">
-      In der <b>Filen-App</b> die Datei <code>/Kalender-App/vorlagen.json</code> öffnen,
-      antippen → <b>Teilen</b> → <b>Kalender</b> auswählen. Die Vorlagen kommen dann automatisch hier an.
+      Die Datei <code>vorlagen.json</code> aus Filen herunterladen, dann hier auswählen:
     </p>
+    <input type="file" id="datei-eingabe" accept=".json,application/json" style="display:none;">
+    <button class="btn orange" id="btn-datei-waehlen" style="margin-top:8px;">Datei auswählen …</button>
     <p class="status" id="einstellungen-status"></p>
+    <details style="margin-top:10px;">
+      <summary class="leise-knopf" style="display:inline;">Alternativ: über Android „Teilen“</summary>
+      <p class="hinweis-klein" style="margin-top:8px;">
+        In der <b>Filen-App</b> die Datei <code>/Kalender-App/vorlagen.json</code> herunterladen,
+        dann in der <b>Dateien-App</b> gedrückt halten → <b>Teilen</b> → <b>Kalender</b> auswählen.
+      </p>
+    </details>
     <details style="margin-top:10px;">
       <summary class="leise-knopf" style="display:inline;">Alternativ: Link einfügen</summary>
       <div class="einstellungen-feld">
@@ -59,7 +67,7 @@
   <div class="leiste-unten">
     <button class="btn orange" id="btn-sync" disabled>Synchronisieren</button>
     <p class="status" id="sync-status"></p>
-    <p class="hinweis-klein" style="text-align:center; margin-top:6px;">Version 1.1</p>
+    <p class="hinweis-klein" style="text-align:center; margin-top:6px;">Version 1.2</p>
   </div>
 
 <script src="app.js"></script>

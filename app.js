@@ -234,6 +234,39 @@
   }
   syncBtn.addEventListener("click", synchronisieren);
 
+  // ---------- Vorlagen aus JSON-Text übernehmen (gemeinsam für Datei-Auswahl und Teilen) ----------
+  function vorlagenAusJsonUebernehmen(text, statusEl) {
+    try {
+      const daten = JSON.parse(text);
+      vorlagen = Array.isArray(daten) ? daten : (daten.vorlagen || []);
+      speichern(LS_VORLAGEN, vorlagen);
+      vorlagenRendern();
+      if (statusEl) { statusEl.textContent = "Vorlagen empfangen (" + vorlagen.length + ")."; statusEl.className = "status erfolg"; }
+      einstellungenKarte.hidden = false;
+      return true;
+    } catch (e) {
+      if (statusEl) { statusEl.textContent = "Konnte Datei nicht lesen: " + e.message; statusEl.className = "status fehler"; }
+      return false;
+    }
+  }
+
+  // ---------- Direkte Datei-Auswahl (primärer Weg) ----------
+  const dateiEingabe = document.getElementById("datei-eingabe");
+  const btnDateiWaehlen = document.getElementById("btn-datei-waehlen");
+  if (btnDateiWaehlen && dateiEingabe) {
+    btnDateiWaehlen.addEventListener("click", () => dateiEingabe.click());
+    dateiEingabe.addEventListener("change", () => {
+      const datei = dateiEingabe.files && dateiEingabe.files[0];
+      if (!datei) return;
+      const statusEl = document.getElementById("einstellungen-status");
+      const leser = new FileReader();
+      leser.onload = () => vorlagenAusJsonUebernehmen(String(leser.result), statusEl);
+      leser.onerror = () => { if (statusEl) { statusEl.textContent = "Datei konnte nicht gelesen werden."; statusEl.className = "status fehler"; } };
+      leser.readAsText(datei);
+      dateiEingabe.value = "";
+    });
+  }
+
   // ---------- Geteilte Vorlagen-Datei (aus der Filen-App über "Teilen") ----------
   const CACHE_NAME = "kalender-share-v1";
   const GETEILTE_DATEI_SCHLUESSEL = "geteilte-vorlagen-datei";
@@ -251,12 +284,7 @@
       }
       const text = await antwort.text();
       await cache.delete(GETEILTE_DATEI_SCHLUESSEL);
-      const daten = JSON.parse(text);
-      vorlagen = Array.isArray(daten) ? daten : (daten.vorlagen || []);
-      speichern(LS_VORLAGEN, vorlagen);
-      vorlagenRendern();
-      if (statusEl) { statusEl.textContent = "Vorlagen empfangen (" + vorlagen.length + ")."; statusEl.className = "status erfolg"; }
-      einstellungenKarte.hidden = false;
+      vorlagenAusJsonUebernehmen(text, statusEl);
     } catch (e) {
       if (statusEl) { statusEl.textContent = "Konnte geteilte Datei nicht lesen: " + e.message; statusEl.className = "status fehler"; }
     } finally {
