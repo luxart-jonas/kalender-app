@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalender</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#1E4038">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kalender">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="kopf">
+    <span class="logo"><img src="icons/icon-192.png" alt=""></span>
+    <h1>Kalender</h1>
+    <button class="leise-knopf" id="btn-einstellungen" aria-label="Einstellungen" style="margin-left:auto;">⚙</button>
+  </div>
+  <p class="untertitel">Arbeitstage eintragen und mit der Buchhaltungs-App synchronisieren</p>
+
+  <div class="karte" id="einstellungen-karte" hidden>
+    <div class="kal-titel">Verbindung zur Buchhaltungs-App</div>
+    <p class="hinweis-klein">Öffentlicher Filen-Link zu <code>vorlagen.json</code> (aus der Buchhaltungs-App).</p>
+    <div class="einstellungen-feld">
+      <input type="url" id="quelle-url" placeholder="https://...">
+    </div>
+    <button class="btn" id="btn-quelle-speichern" style="margin-top:10px;">Speichern &amp; Vorlagen laden</button>
+    <p class="status" id="einstellungen-status"></p>
+  </div>
+
+  <div class="monat-nav">
+    <button class="btn-rund" id="btn-vor" aria-label="Voriger Monat">‹</button>
+    <h2 id="monat-titel"></h2>
+    <button class="btn-rund" id="btn-nach" aria-label="Nächster Monat">›</button>
+  </div>
+
+  <div class="kal" id="kal"></div>
+  <p class="hinweis-klein" id="kal-tipp">Unten eine Vorlage wählen, dann oben die Arbeitstage antippen. Nochmal tippen = wieder austragen.</p>
+
+  <div class="karte">
+    <div class="kal-titel">Eintragen für</div>
+    <div id="vorlagen-liste"></div>
+    <div class="kal-optionen">
+      <label class="check-zeile"><input type="checkbox" id="halb"> halber Tag</label>
+      <button class="leise-knopf" id="btn-vorlagen-aktualisieren">Vorlagen aktualisieren</button>
+    </div>
+  </div>
+
+  <div class="leiste-unten">
+    <button class="btn orange" id="btn-sync" disabled>Synchronisieren</button>
+    <p class="status" id="sync-status"></p>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
