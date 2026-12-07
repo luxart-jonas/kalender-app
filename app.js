@@ -234,15 +234,44 @@
   }
   syncBtn.addEventListener("click", synchronisieren);
 
+  // ---------- Geteilte Vorlagen-Datei (aus der Filen-App über "Teilen") ----------
+  const CACHE_NAME = "kalender-share-v1";
+  const GETEILTE_DATEI_SCHLUESSEL = "geteilte-vorlagen-datei";
+
+  async function geteilteDateiPruefen() {
+    const params = new URLSearchParams(location.search);
+    if (params.get("geteilt") !== "1") return;
+    const statusEl = document.getElementById("einstellungen-status");
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const antwort = await cache.match(GETEILTE_DATEI_SCHLUESSEL);
+      if (!antwort) {
+        if (statusEl) { statusEl.textContent = "Keine Datei empfangen – bitte nochmal über \"Teilen\" versuchen."; statusEl.className = "status fehler"; }
+        return;
+      }
+      const text = await antwort.text();
+      await cache.delete(GETEILTE_DATEI_SCHLUESSEL);
+      const daten = JSON.parse(text);
+      vorlagen = Array.isArray(daten) ? daten : (daten.vorlagen || []);
+      speichern(LS_VORLAGEN, vorlagen);
+      vorlagenRendern();
+      if (statusEl) { statusEl.textContent = "Vorlagen empfangen (" + vorlagen.length + ")."; statusEl.className = "status erfolg"; }
+      einstellungenKarte.hidden = false;
+    } catch (e) {
+      if (statusEl) { statusEl.textContent = "Konnte geteilte Datei nicht lesen: " + e.message; statusEl.className = "status fehler"; }
+    } finally {
+      history.replaceState(null, "", location.pathname);
+    }
+  }
+
   // ---------- Start ----------
-  if (!localStorage.getItem(LS_QUELLE)) öffneEinstellungen();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service Worker nicht registriert:", e));
+  }
+  if (!localStorage.getItem(LS_QUELLE) && !vorlagen.length) öffneEinstellungen();
   vorlagenRendern();
   kalenderRendern();
   syncKnopfAktualisieren();
-  vorlagenAktualisieren(true);
-
-  if ("serviceWorker" in navigator) {
-    // bewusst kein Service Worker registriert – Vorlagen sollen bei jedem
-    // Öffnen frisch vom Filen-Link geholt werden, kein Offline-Caching der Seite.
-  }
+  geteilteDateiPruefen();
+  if (localStorage.getItem(LS_QUELLE)) vorlagenAktualisieren(true);
 })();

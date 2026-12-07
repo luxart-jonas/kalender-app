@@ -24,12 +24,18 @@
 
   <div class="karte" id="einstellungen-karte" hidden>
     <div class="kal-titel">Verbindung zur Buchhaltungs-App</div>
-    <p class="hinweis-klein">Öffentlicher Filen-Link zu <code>vorlagen.json</code> (aus der Buchhaltungs-App).</p>
-    <div class="einstellungen-feld">
-      <input type="url" id="quelle-url" placeholder="https://...">
-    </div>
-    <button class="btn" id="btn-quelle-speichern" style="margin-top:10px;">Speichern &amp; Vorlagen laden</button>
+    <p class="hinweis-klein">
+      In der <b>Filen-App</b> die Datei <code>/Kalender-App/vorlagen.json</code> öffnen,
+      antippen → <b>Teilen</b> → <b>Kalender</b> auswählen. Die Vorlagen kommen dann automatisch hier an.
+    </p>
     <p class="status" id="einstellungen-status"></p>
+    <details style="margin-top:10px;">
+      <summary class="leise-knopf" style="display:inline;">Alternativ: Link einfügen</summary>
+      <div class="einstellungen-feld">
+        <input type="url" id="quelle-url" placeholder="https://...">
+      </div>
+      <button class="btn" id="btn-quelle-speichern" style="margin-top:10px;">Speichern &amp; Vorlagen laden</button>
+    </details>
   </div>
 
   <div class="monat-nav">
